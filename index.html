@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="Give every item a story with HomePassport.">
+  <title>HomePassport — Every item has a story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">H</span><span>home<span class="brand-light">passport</span></span></a>
+    <nav><a href="#market">Marketplace</a><a href="#how">How it works</a></nav>
+    <div class="nav-actions"><span id="user-label" class="user-label"></span><button class="btn btn-quiet" id="auth-open">Войти</button><button class="btn btn-primary" id="passport-open">Создать карточку <span>↗</span></button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> THE NEXT CHAPTER OF OWNERSHIP</div>
+        <h1>Every item<br>has a <span class="gradient-text">story.</span></h1>
+        <p class="hero-text">A smarter way to keep the story of what you own — and pass it on. Create a digital passport, then share or sell your item with confidence.</p>
+        <div class="hero-actions"><a class="btn btn-primary btn-large" href="#market">Открыть маркетплейс <span>↗</span></a><button class="btn btn-outline btn-large" id="hero-create">Создать карточку</button></div>
+        <div class="hero-proof"><div class="avatar-stack"><i>✦</i><i>◈</i><i>⌁</i></div><span>Your things. Their stories. One place.</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="passport-card">
+          <div class="passport-top"><span class="mini-brand"><b>H</b> HOME PASSPORT</span><span class="verified">● DIGITAL PASSPORT</span></div>
+          <div class="product-visual"><div class="product-glow"></div><div class="headphone"><div class="headband"></div><div class="ear ear-left"></div><div class="ear ear-right"></div></div></div>
+          <div class="passport-info"><div><span class="overline">ITEM NO. HP-2048</span><h3>Studio Headphones</h3><p>Audio · Excellent condition</p></div><div class="qr">▦</div></div>
+          <div class="passport-foot"><span>OWNERSHIP RECORD</span><span class="line"></span><span>01 / 01</span></div>
+        </div>
+        <div class="float-chip chip-one"><span class="chip-icon">✧</span><span><b>Digital identity</b><small>One passport per item</small></span></div>
+        <div class="float-chip chip-two"><span class="chip-icon cyan">↗</span><span><b>Ready for its next owner</b><small>Share the item story</small></span></div>
+      </div>
+    </section>
+
+    <section class="ticker"><span>OWN WITH CLARITY</span><b>✳</b><span>PASS ON WITH CONFIDENCE</span><b>✳</b><span>GIVE EVERY ITEM A STORY</span><b>✳</b><span>OWN WITH CLARITY</span></section>
+
+    <section class="section" id="how">
+      <div class="section-heading"><div><div class="eyebrow">A BETTER WAY TO OWN</div><h2>From your shelf<br>to the <span class="gradient-text">next chapter.</span></h2></div><p>Keep useful information together. When it’s time to sell, your item’s story can travel with it.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon violet">◈</div><span class="feature-number">01 / PASSPORT</span><h3>Give it an identity</h3><p>Keep the brand, condition, purchase details and story of each item in one tidy place.</p></article>
+        <article class="feature-card"><div class="feature-icon blue">⌕</div><span class="feature-number">02 / DISCOVER</span><h3>Find its next home</h3><p>Explore items from the community and learn more than just the asking price.</p></article>
+        <article class="feature-card"><div class="feature-icon mint">↗</div><span class="feature-number">03 / PASS IT ON</span><h3>Carry the story forward</h3><p>Publish an item using its passport and make the next chapter easier to begin.</p></article>
+      </div>
+    </section>
+
+    <section class="section marketplace" id="market">
+      <div class="market-heading"><div><div class="eyebrow">THE COMMUNITY MARKET</div><h2>Find something <span class="gradient-text">with a story.</span></h2></div><div class="search-wrap"><span>⌕</span><input id="search" placeholder="Поиск товаров и брендов..." autocomplete="off"><kbd>↵</kbd></div></div>
+      <div class="market-tools"><span id="listing-count">Товары сообщества</span><select id="category-filter"><option value="">Все категории</option><option>Electronics</option><option>Home</option><option>Fashion</option><option>Sports</option><option>Other</option></select></div>
+      <div class="listing-grid" id="listing-grid"><div class="empty-state"><div class="empty-symbol">◈</div><h3>Stories are just beginning</h3><p>Be one of the first to publish an item.</p></div></div>
+    </section>
+
+    <section class="cta-band"><div><div class="eyebrow">START YOUR COLLECTION</div><h2>Your things deserve<br>a <span class="gradient-text">digital home.</span></h2></div><button class="btn btn-primary btn-large" id="cta-create">Create your first passport <span>↗</span></button></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">H</span><span>home<span class="brand-light">passport</span></span></a><span>Every item has a story.</span><span>© 2026 HomePassport · MVP</span></footer>
+
+  <div class="modal-backdrop" id="auth-modal"><section class="modal"><button class="modal-close" data-close="auth-modal">×</button><div class="eyebrow">WELCOME TO HOMEPASSPORT</div><h2 id="auth-title">С возвращением!</h2><p class="modal-sub" id="auth-sub">Войдите, чтобы продолжить.</p><form id="auth-form"><label id="name-field">Имя<input id="display-name" minlength="2" maxlength="80" placeholder="Как к вам обращаться?"></label><label>Электронная почта<input id="email" type="email" required placeholder="you@example.com"></label><label>Пароль<input id="password" type="password" minlength="8" required placeholder="Не менее 8 символов"></label><button class="btn btn-primary full" id="auth-submit">Войти <span>↗</span></button></form><p class="switch-auth"><span id="switch-copy">Впервые здесь?</span> <button id="switch-auth">Создать аккаунт</button></p><p class="form-error" id="auth-error"></p></section></div>
+
+  <div class="modal-backdrop" id="passport-modal">
+    <section class="modal modal-wide wizard-modal">
+      <button class="modal-close" data-close="passport-modal">×</button>
+      <div class="eyebrow">НОВАЯ КАРТОЧКА HOMEPASSPORT</div>
+      <h2>Создание товара</h2>
+      <div class="wizard-progress"><span id="wizard-progress-fill"></span></div>
+      <div class="wizard-steps"><span class="active" data-step-label="1">01 Фото</span><span data-step-label="2">02 Описание</span><span data-step-label="3">03 Цена</span></div>
+      <form id="passport-form">
+        <section class="wizard-panel active" data-step="1">
+          <h3>Добавьте фотографии</h3>
+          <p class="modal-sub">Выберите главное фото товара. JPG, PNG или WEBP до 5 МБ.</p>
+          <label class="upload-zone" for="item-image"><span class="upload-icon">＋</span><b>Выбрать фотографию</b><small>Нажмите, чтобы выбрать файл</small><input id="item-image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <div id="image-preview-wrap" class="image-preview-wrap" hidden><img id="image-preview" alt="Предпросмотр товара"><button type="button" class="btn btn-quiet" id="remove-image">Убрать фото</button></div>
+          <div class="wizard-actions"><span></span><button type="button" class="btn btn-primary" data-next="2">Далее →</button></div>
+        </section>
+        <section class="wizard-panel" data-step="2">
+          <h3>Описание и характеристики</h3>
+          <div class="form-grid">
+            <label class="span-two">Название товара<input name="name" required minlength="2" maxlength="120" placeholder="Например, беспроводные наушники"></label>
+            <label>Бренд<input name="brand" maxlength="100" placeholder="Например, Sony"></label>
+            <label>Категория<select name="category"><option>Electronics</option><option>Home</option><option>Fashion</option><option>Sports</option><option>Other</option></select></label>
+            <label>Состояние<select name="condition"><option value="new">Новое</option><option value="like_new">Как новое</option><option value="good" selected>Хорошее</option><option value="fair">Есть следы использования</option><option value="for_parts">На запчасти</option></select></label>
+            <label>Год покупки<input name="purchase_year" inputmode="numeric" maxlength="4" placeholder="2024"></label>
+            <label class="span-two">Описание<textarea name="description" rows="4" maxlength="3000" placeholder="Расскажите о товаре, его особенностях и комплектации"></textarea></label>
+          </div>
+          <div class="wizard-actions"><button type="button" class="btn btn-outline" data-prev="1">← Назад</button><button type="button" class="btn btn-primary" data-next="3">Далее →</button></div>
+        </section>
+        <section class="wizard-panel" data-step="3">
+          <h3>Укажите цену</h3>
+          <p class="modal-sub">Можно сохранить паспорт без публикации или сразу выставить товар на маркетплейс.</p>
+          <div class="form-grid">
+            <label>Цена<input name="price" type="number" min="0.01" max="10000000" step="0.01" placeholder="Например, 79.90"></label>
+            <label>Валюта<select name="currency"><option>EUR</option><option>USD</option><option>GBP</option></select></label>
+          </div>
+          <div class="wizard-summary" id="wizard-summary">После сохранения карточка появится в вашей коллекции.</div>
+          <div class="wizard-actions"><button type="button" class="btn btn-outline" data-prev="2">← Назад</button><button type="submit" class="btn btn-primary" id="save-passport-btn">Сохранить карточку</button></div>
+        </section>
+      </form>
+      <p class="form-error" id="passport-error"></p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="publish-modal"><section class="modal"><button class="modal-close" data-close="publish-modal">×</button><div class="eyebrow">READY FOR A NEW CHAPTER</div><h2>Publish your item.</h2><p class="modal-sub" id="publish-item-name"></p><form id="publish-form"><label>Price<input name="price" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label>Currency<select name="currency"><option>EUR</option><option>USD</option><option>GBP</option></select></label><button class="btn btn-primary full">Publish listing <span>↗</span></button></form><p class="form-error" id="publish-error"></p></section></div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
